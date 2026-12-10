@@ -15,6 +15,8 @@ import PostList from '@/app/components/blog/PostList';
 import ProjectListContainer from '@/app/components/projects/ProjectListContainer';
 import JsonLd from '@/app/components/global/JsonLd';
 import SkillCard from '@/app/components/home/SkillCard';
+import HeroIntro from '@/app/components/home/HeroIntro';
+import HeroVariantSync from '@/app/components/home/HeroVariantSync';
 import skillsJson from '@/content/skills.json';
 import type { SkillsData } from '@/utils/types';
 
@@ -88,33 +90,9 @@ export default function Home() {
 						/>
 					</div>
 
-					{/* Homepage Intro */}
-					<div className='basis-[67%] text-[clamp(1.5rem,2.5vw,2rem)]'>
-						<h1>
-							<strong>Hey there! I’m Andrew&nbsp;Magill.</strong>
-							<br />
-							I&apos;m a Software Developer with deep experience converting
-							ambitious goals into scalable solutions.
-						</h1>{' '}
-						<p className='mt-6 mb-0 inline'>
-							15+ years of hands-on implementation experience delivering
-							exceptional outcomes across Ecommerce, Pharmaceutical Marketing,
-							and B2B healthcare.
-						</p>
-						<div className='mt-6 flex flex-wrap gap-3'>
-							<a
-								href='https://calendar.google.com/calendar/appointments/schedules/AcZssZ1eVLAyEkJQ7H3o24pzhMevGobzhTexLeufmSBltUhQHxu49SAvt2Oog63LhckkwhbQYp8IiXOJ?gv=true'
-								target='_blank'
-								rel='noopener noreferrer'
-								className='btn'
-							>
-								Book some time
-							</a>
-							<Link href='/projects' className='btn btn-outline'>
-								See my work
-							</Link>
-						</div>
-					</div>
+					{/* Homepage Intro (A/B test, issue #118) */}
+					<HeroIntro />
+					<HeroVariantSync />
 				</Hero>
 
 				{/* Key Skills */}

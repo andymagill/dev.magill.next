@@ -64,6 +64,17 @@ describe('RootLayout', () => {
 		expect(html?.getAttribute('lang')).toBe('en');
 	});
 
+	it('puts the hero variant script in <head>, before the body', () => {
+		const markup = renderToStaticMarkup(
+			<RootLayout>
+				<div>Content</div>
+			</RootLayout>
+		);
+		const doc = new DOMParser().parseFromString(markup, 'text/html');
+		const script = doc.head.querySelector('script#hero-variant');
+		expect(script?.textContent).toContain('dataset.hero');
+	});
+
 	it('applies the font class to the body', () => {
 		const markup = renderToStaticMarkup(
 			<RootLayout>

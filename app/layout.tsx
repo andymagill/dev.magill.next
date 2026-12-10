@@ -10,6 +10,7 @@ import BackgroundAnimation from './components/global/BackgroundAnimation';
 import ErrorBoundary from '@/app/components/global/ErrorBoundary';
 import Header from './components/global/Header';
 import Footer from './components/global/Footer';
+import HeroVariantScript from './components/home/HeroVariantScript';
 
 import { Outfit } from 'next/font/google';
 import './globals.css';
@@ -26,7 +27,11 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang='en'>
+		// The hero A/B script sets `data-hero` on <html> before hydration.
+		<html lang='en' suppressHydrationWarning>
+			<head>
+				<HeroVariantScript />
+			</head>
 			<body className={outfit.className}>
 				<BackgroundAnimation />
 				<ErrorBoundary>

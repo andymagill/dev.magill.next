@@ -63,3 +63,18 @@
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
 }
+
+/*
+ * Homepage hero A/B test (issue #118, utils/heroVariant.ts). Intentionally
+ * unlayered so no utility can override it. A shows by default (no JS, blocked
+ * script, crawlers); the pre-paint script sets <html data-hero="b"> to swap.
+ */
+[data-hero-variant='b'] {
+	display: none;
+}
+html[data-hero='b'] [data-hero-variant='a'] {
+	display: none;
+}
+html[data-hero='b'] [data-hero-variant='b'] {
+	display: revert;
+}
