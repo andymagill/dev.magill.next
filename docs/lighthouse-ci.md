@@ -13,6 +13,7 @@ Every pull request to `master` gets Lighthouse reports for performance, accessib
 - **Pages:** `/`, `/?hero=a`, `/?hero=b`, `/projects`, `/blog`, `/post/building-a-flexible-modal-component-in-react` (code blocks and an inline image) and `/404`.
 - **Form factors:** mobile (Lighthouse's default: Moto G Power emulation, simulated slow 4G and 4× CPU throttling) and desktop (`preset: desktop`).
 - **Runs:** 3 per page. Assertions use the median run (`aggregationMethod: 'median-run'`).
+- **Color scheme:** light, forced with `--blink-settings=preferredColorScheme=1`. Headless Chrome otherwise follows the OS theme, so a dark-mode laptop would audit the dark theme while CI audits the light one. Dark mode isn't audited.
 - **Server:** the static `out/` build is served with `serve`, which gives the same clean URLs as Cloudflare Pages (`/blog` → `blog.html`).
 - **Analytics:** GTM only loads when `NEXT_PUBLIC_GTM_ID` is set at build time. CI and local builds don't set it, and the config also blocks the GTM, GA4 and Clarity hosts, so lab runs never send hero test events or pageviews. Third-party analytics cost is therefore not measured here; Cloudflare Web Analytics covers it in the field.
 
@@ -70,6 +71,8 @@ Each URL adds about 3 × 20 s per form factor to the CI run.
 ## Baseline
 
 Medians of 3 runs, measured on 2026-12-10 on a Windows laptop (Lighthouse 13.8.0, Chrome, simulated throttling). The post is `/post/building-a-flexible-modal-component-in-react`.
+
+These runs came before the color scheme was forced, so they audited the laptop's dark theme. In light mode, `master` also fails `color-contrast` on posts with code blocks (accessibility 96): plain code text was `rgba(128, 128, 128, 0.2)` and five token colors were below 4.5:1. This change fixes that in `app/styles/highlight.css`.
 
 ### `master` (489b7ef)
 

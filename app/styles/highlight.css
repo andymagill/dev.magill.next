@@ -1,10 +1,12 @@
 /*
  * highlight.js syntax theme (third-party markup emitted by CodeBlock).
  * Light mode by default, dark mode via the site's dark media query.
+ * Light colors are Atom One Light, darkened where needed to reach 4.5:1
+ * contrast on the code block background (WCAG AA, checked by Lighthouse CI).
  */
 @layer base {
 	pre {
-		color: rgba(128, 128, 128, 0.2);
+		color: #383a42;
 	}
 	.hljs-keyword,
 	.hljs-built_in {
@@ -12,26 +14,26 @@
 	}
 	.hljs-string,
 	.hljs-attr {
-		color: #50a14f;
+		color: #3a7439;
 	}
 	.hljs-comment {
-		color: #a0a1a7;
+		color: #66676b;
 		font-style: italic;
 	}
 	.hljs-number,
 	.hljs-literal {
-		color: #986801;
+		color: #8a5f01;
 	}
 	.hljs-function .hljs-title,
 	.hljs-title.hljs-function {
-		color: #4078f2;
+		color: #3462c6;
 	}
 	.hljs-title,
 	.hljs-class .hljs-title {
-		color: #e45649;
+		color: #b24339;
 	}
 	.hljs-type {
-		color: #e45649;
+		color: #b24339;
 	}
 	.hljs-variable,
 	.hljs-property {

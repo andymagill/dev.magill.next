@@ -152,8 +152,11 @@ module.exports = {
 			settings: {
 				...(formFactor === 'desktop' ? { preset: 'desktop' } : {}),
 				blockedUrlPatterns,
-				// CI containers have no sandbox and a small /dev/shm.
-				chromeFlags: '--no-sandbox --disable-dev-shm-usage',
+				// CI containers have no sandbox and a small /dev/shm. Headless
+				// Chrome follows the OS theme, so force the light scheme: local
+				// runs then match CI instead of auditing dark mode on a dark OS.
+				chromeFlags:
+					'--no-sandbox --disable-dev-shm-usage --blink-settings=preferredColorScheme=1',
 			},
 		},
 		assert: {
