@@ -3,6 +3,7 @@
 .next
 node_modules
 coverage
+.lighthouseci
 out
 dist
 build

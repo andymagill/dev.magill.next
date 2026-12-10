@@ -31,6 +31,8 @@ To install, follow these steps:
 
 `pnpm run analyze`: Run the Next.JS Build Analyzer.
 
+`pnpm run lhci`: Build and run Lighthouse CI (performance, accessibility, best practices and SEO budgets) on mobile and desktop. Also runs on every pull request. See [docs/lighthouse-ci.md](docs/lighthouse-ci.md).
+
 ## Code Formatting and Linting
 
 `pnpm run format`: Check the code for formatting and linting errors.

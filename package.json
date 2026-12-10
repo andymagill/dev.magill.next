@@ -15,6 +15,7 @@
 		"start": "next start",
 		"serve": "serve out",
 		"analyze": "cross-env ANALYZE=true pnpm run build",
+		"lhci": "node ./scripts/lhci.mjs",
 		"prepare": "husky"
 	},
 	"dependencies": {
@@ -37,6 +38,7 @@
 		"typescript": "^6.0.0 || >=7.1.0"
 	},
 	"devDependencies": {
+		"@lhci/cli": "^0.17.0",
 		"@next/bundle-analyzer": "^16.4.6",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@testing-library/dom": "^10.4.2",
