@@ -8,6 +8,8 @@ import { settings } from '@/utils/settings.mjs';
 declare global {
 	interface Window {
 		dataLayer: any[];
+		/** Microsoft Clarity, loaded by GTM; may be the queue stub or absent. */
+		clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
 	}
 }
 
