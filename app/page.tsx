@@ -78,7 +78,9 @@ export default function Home() {
 			<div className='m-auto'>
 				<Hero layout='row'>
 					{/* Portrait */}
-					<div className='mx-auto max-w-[66%] self-start xs:w-[33%]'>
+					{/* A definite width, so the stacked mobile layout doesn't shift when
+					    the lazy-loaded image arrives (it is larger than 66% anyway). */}
+					<div className='mx-auto w-[66%] self-start xs:w-[33%]'>
 						{/* TODO: Create slideshow of Portraits  */}
 						{/* TODO: Add intro video */}
 						<Image

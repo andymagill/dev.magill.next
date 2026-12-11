@@ -36,7 +36,8 @@ Only set `HERO_SPLIT_ENABLED = true` after the baseline, minimum lift, sample si
 ## QA
 
 - `/?hero=a` and `/?hero=b` force and persist a variant. Clear the `hero_variant` cookie and `localStorage` key to get re-assigned.
-- For each variant, check that only that copy is painted on a hard load and on client-side navigation back to `/`, with no CLS (throttled Lighthouse run plus a performance trace with B forced), and no console errors or hydration warnings.
+- Hard loads are covered by [Lighthouse CI](lighthouse-ci.md): every PR audits `/?hero=a` and `/?hero=b` on mobile and desktop, with a CLS budget of 0.02 for the homepage hero and `errors-in-console` as an error. Check the `Lighthouse (mobile)` and `Lighthouse (desktop)` checks instead of running Lighthouse by hand.
+- Still manual: for each variant, check that only that copy is painted on client-side navigation back to `/` (Lighthouse only measures hard loads), with no flicker or layout shift (performance trace with B forced), and no hydration warnings.
 - In GTM Preview and GA4 DebugView, confirm `hero_variant_exposed` fires once per homepage view and `hero_cta_click` carries `hero_variant` and `cta`.
 - The visible "Book some time" link has `gv=true` and `utm_content=hero_<variant>`. "See my work" has no UTM.
 
