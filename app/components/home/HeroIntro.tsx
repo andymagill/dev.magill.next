@@ -38,16 +38,32 @@ function HeroVariantBlock({
 	bookingHref: string;
 }) {
 	const { lead, rest, subcopy } = HERO_COPY[variant];
+	const headline = (
+		<>
+			<strong>{lead}</strong>
+			<br />
+			{rest}
+		</>
+	);
 
 	// No display utilities on this wrapper: visibility comes from the
 	// `[data-hero-variant]` rules in app/globals.css.
 	return (
 		<div data-hero-variant={variant}>
-			<h1>
-				<strong>{lead}</strong>
-				<br />
-				{rest}
-			</h1>{' '}
+			{/*
+			 * Both blocks are in the static HTML, so only the control gets a real
+			 * <h1>: crawlers read the DOM and must see exactly one. B's headline is
+			 * an ARIA level-1 heading styled to match (the Hero's h1 size is
+			 * inherited from the wrapper), so it's still the page heading for
+			 * assistive tech when B is shown and A is display:none.
+			 */}
+			{variant === 'a' ? (
+				<h1>{headline}</h1>
+			) : (
+				<p role='heading' aria-level={1} className='mb-4 font-bold'>
+					{headline}
+				</p>
+			)}{' '}
 			<p className='mt-6 mb-0 inline'>{subcopy}</p>
 			<div className='mt-6 flex flex-wrap gap-3'>
 				<a
