@@ -4,13 +4,13 @@ Tracks issue #118: a 50/50 test of the homepage hero copy, comparing **A (contro
 
 ## How it works
 
-| Piece                                   | Role                                                                                                                                          |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `utils/heroVariant.ts`                  | Flags, cookie name, booking UTM builder, the inline script source, and the GA4/Clarity helpers                                                |
-| `app/components/home/HeroVariantScript` | Blocking inline `<script>` in the root layout `<head>`. Picks the variant before first paint and sets `<html data-hero="a\|b">`               |
-| `app/components/home/HeroIntro`         | Renders both variant blocks (`data-hero-variant="a"` / `"b"`) into the static HTML, each with its own `utm_content` on "Book some time"       |
-| `app/globals.css` (end of file)         | Hides the inactive block. A is the default, so no JS, a blocked script, or a crawler gets A                                                   |
-| `app/components/home/HeroVariantSync`   | On the homepage only: pushes `hero_variant_exposed` once per view, sets the Clarity tag, and tracks CTA clicks through one delegated listener |
+| Piece                                   | Role                                                                                                                                                                                                                                    |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `utils/heroVariant.ts`                  | Flags, cookie name, booking UTM builder, the inline script source, and the GA4/Clarity helpers                                                                                                                                          |
+| `app/components/home/HeroVariantScript` | Blocking inline `<script>` in the root layout `<head>`. Picks the variant before first paint and sets `<html data-hero="a\|b">`                                                                                                         |
+| `app/components/home/HeroIntro`         | Renders both variant blocks (`data-hero-variant="a"` / `"b"`) into the static HTML, each with its own `utm_content` on "Book some time". Only A's headline is an `<h1>`; B's is `role="heading" aria-level="1"`, so crawlers see one H1 |
+| `app/globals.css` (end of file)         | Hides the inactive block. A is the default, so no JS, a blocked script, or a crawler gets A                                                                                                                                             |
+| `app/components/home/HeroVariantSync`   | On the homepage only: pushes `hero_variant_exposed` once per view, sets the Clarity tag, and tracks CTA clicks through one delegated listener                                                                                           |
 
 Assignment order: `?hero=a|b` (QA override, persisted) → `hero_variant` cookie (180 days) → `localStorage` mirror → 50/50 coin flip (`crypto.getRandomValues`). If storage is blocked, the visitor sees A and nothing is stored.
 
@@ -51,6 +51,6 @@ Only set `HERO_SPLIT_ENABLED = true` after the baseline, minimum lift, sample si
 ## Ending the test
 
 1. Pick the winner and record the result in issue #118 (or a follow-up).
-2. Move the winning copy into `app/page.tsx` (or keep `HeroIntro` with one variant) and use the plain `BOOKING_URL`.
+2. Move the winning copy into `app/page.tsx` (or keep `HeroIntro` with one variant) and use the plain `BOOKING_URL`. If B wins, make its headline a real `<h1>` again.
 3. Delete `HeroVariantScript`, `HeroVariantSync`, `utils/heroVariant.ts` and their tests, the `<head>` script and `suppressHydrationWarning` in `app/layout.tsx`, the `[data-hero-variant]` rules in `app/globals.css`, and the `clarity` type in `AnalyticsWrapper.tsx` if nothing else uses it.
 4. Remove the GTM hero tags, triggers and variables. The `hero_variant` cookie expires on its own.

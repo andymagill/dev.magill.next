@@ -13,9 +13,9 @@ describe('HeroIntro', () => {
 		const { container } = render(<HeroIntro />);
 		for (const v of ['a', 'b'] as const) {
 			const block = variantBlock(container, v);
-			expect(block.querySelector('h1')?.textContent).toContain(
-				HERO_COPY[v].lead
-			);
+			expect(
+				block.querySelector('h1, [role="heading"][aria-level="1"]')?.textContent
+			).toContain(HERO_COPY[v].lead);
 			expect(block.textContent).toContain(HERO_COPY[v].subcopy);
 		}
 		// Control comes first in the source, so it's the no-JS / crawler default.
@@ -23,6 +23,16 @@ describe('HeroIntro', () => {
 			container.querySelector<HTMLElement>('[data-hero-variant]')?.dataset
 				.heroVariant
 		).toBe('a');
+	});
+
+	it('puts exactly one <h1> in the DOM, on the control', () => {
+		// Crawlers (Ahrefs, Google) read the static HTML, where both blocks exist.
+		const { container } = render(<HeroIntro />);
+		const h1s = container.querySelectorAll('h1');
+		expect(h1s).toHaveLength(1);
+		expect(h1s[0].closest('[data-hero-variant]')).toBe(
+			variantBlock(container, 'a')
+		);
 	});
 
 	it('tags each booking link with its variant and leaves "See my work" alone', () => {
